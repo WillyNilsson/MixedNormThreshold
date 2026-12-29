@@ -1,0 +1,412 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.02in,right=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\n}[1]{\left\|#1\right\|}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={A sharp threshold for mixed norms in Lebesgue spaces}}
+\title{A sharp threshold for mixed norms in Lebesgue spaces}
+\author{Willy Nilsson}
+\date{December 2026}
+\begin{document}
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY \qquad NONLINEAR EMBEDDINGS\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}A sharp threshold for mixed norms\\in Lebesgue spaces\par}
+\vspace{11pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+Let $1\le r\le2$ and $r<p<\infty$. The space $\ell_p(\ell_r)$ embeds
+coarsely or uniformly into $L_q[0,1]$ for finite $q\ge1$ precisely when
+$q\ge 2p/r$. This gives a negative answer to a question of Naor and
+Schechtman throughout the interval $2<q<4$. Below the threshold the
+least separation at any prescribed distance is at most the oscillation
+at every positive scale. The coefficient one is sharp even for
+$\ell_2(\ell_1)$. The proof controls changes of local averages by
+conditioning on a single symbol in a Boolean array. A finite
+trigonometric approximation gives the sharp coefficient.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Mixed norms, coarse embeddings, uniform embeddings, metric inequalities.}
+
+\section{The threshold}
+
+Naor and Schechtman asked whether $\ell_2(\ell_1)$ embeds uniformly
+or coarsely into $L_q$ for $2<q<4$ \cite[Question~2, p.~1110]{NS}.
+This is Question~3.2 in the preprint. Their Proposition~3.1 gives
+both embeddings for $q\ge4$. We prove that the lower endpoint of
+that positive range is optimal, as part of a two-parameter statement.
+
+For a map $f:X\to Y$ between normed spaces put
+\[
+  \sigma_f(t)=\inf_{\n{x-y}=t}\n{f(x)-f(y)},\qquad
+  \omega_f(s)=\sup_{\n{x-y}\le s}\n{f(x)-f(y)} .
+\]
+The infimum uses the sphere of radius exactly $t$. A coarse embedding
+has finite oscillation on each bounded scale and separates pairs
+uniformly as their distances tend to infinity. A uniform embedding
+is a uniformly continuous injection with uniformly continuous inverse
+on its image. Write $E_a$ for either $\ell_a$ or $L_a[0,1]$, with
+each occurrence chosen independently. We use the usual Bochner norm.
+
+\begin{thm}\label{main}
+Let $1\le r\le2$, $r<p<\infty$, $1\le q<\infty$, and $X=E_p(E_r)$.
+If $q\ge 2p/r$, then $(X,\n{x-y}^{p/q})$ embeds isometrically
+into $L_q[0,1]$. If $q<2p/r$, then for every measure space $\Omega$
+and every map $f:X\to L_q(\Omega)$,
+\begin{equation}\label{one}
+                  \sigma_f(t)\le\omega_f(s) \qquad (s,t>0).
+\end{equation}
+The coefficient one is optimal for $L_q[0,1]$. The source and target
+may each be real or complex.
+\end{thm}
+
+Thus coarse and uniform embeddability into $L_q[0,1]$ are each
+equivalent to $q\ge2p/r$ in this family. Indeed the power in the
+positive conclusion belongs to $(0,1]$. For a coarse embedding fix
+$s$ and send $t$ to infinity in \eqref{one}. For a uniform embedding
+fix $t$ and send $s$ to zero.
+
+\subsection*{Relation to earlier work}
+Boolean row tests go back in this setting to \cite{NS}. Related
+finite grid estimates appear in Eskenazis and Gordin
+\cite[Proposition~13 and Remark~14]{EG}. Their discussion of
+$\ell_2(\ell_b)$ grids with $b\ge2$ and target exponent $b$ concerns
+a different range from the question above. Directional averaging in
+\cite{Li} and the moment comparison of \cite{LP} motivated the present
+proof. Theorem~\ref{main} is the function target result of an earlier
+project draft \cite[Sections~7--8]{Earlier}. We give a self-contained
+proof, separating the threshold from its sharp constant and replacing
+Fourier integration in the comparison by a finite sum. No classification
+of iterated sequence targets is used here.
+
+\section{A finite array and its local means}
+
+For integers $d\ge2$ and even $k\ge4$, take independent uniform variables
+\[
+         x\in\{0,1\}^{d\times k},\qquad \theta\in[k]^d .
+\]
+Here $[k]=\{1,\ldots,k\}$. Write $x^\theta$ for the array obtained by
+flipping bit $\theta_i$ of each row $i$, and $x^{[i]}$ for the complement
+of row $i$ alone. The cluster at $x$ is the list $(x^\theta)_\theta$.
+Throughout the next two sections $2\le q<\infty$, and $G$ is any map
+of the array into real $L_q(\Omega)$ with every image cluster of diameter
+at most $C$. Its image need not lie in a ball of any prescribed radius.
+All estimates with $\lesssim_q$ have constants depending only on $q$.
+
+\begin{lem}\label{mean}
+For $H(x)=\E_\theta G(x^\theta)$ one has
+\[
+  \sum_{i=1}^d \E_x\n{H(x)-H(x^{[i]})}_q^q
+                      \lesssim_q k^{q/2} C^q .
+\]
+\end{lem}
+\begin{proof}
+Choose representatives of the finitely many outputs and work first pointwise in $\Omega$, suppressing that variable and writing $G$ for the scalar value. Set
+\[
+ H(x)=\E_\theta G(x^\theta),\qquad A(x)=\E_\theta|G(x^\theta)-H(x)|^q .
+\]
+Thus $\int_\Omega A(x)\le C^q$ by Jensen. Write $H_{ij}(x)$ for the conditional mean given $\theta_i=j$, and $\delta_{ij}(x)=H_{ij}(x)-H(x)$. The centered conditional expectations for different rows are orthogonal as functions of $\theta$. Bessel's inequality gives
+\begin{equation}\label{bessel}
+             \sum_{i,j}|\delta_{ij}(x)|^2
+                  \le k\,A(x)^{2/q}.
+\end{equation}
+Pair positions $1,2$ then $3,4$ and so on in each row. Let $x'$ be obtained by flipping a pair $j,j'$ in row $i$. The conditional law of $G(x^\theta)$ given $\theta_i=j$ is exactly that of $G((x')^\theta)$ given $\theta_i=j'$. In particular $H_{ij}(x)=H_{ij'}(x')$.
+
+\subsection*{Movement of the means}
+We prove
+\begin{equation}\label{Hbound}
+  \sum_i\E_x |H(x)-H(x^{[i]})|^q
+                 \lesssim_q k^{q/2}\E_x A(x).
+\end{equation}
+Fix the orbit of $x$ under the $k/2$ pair flips in row $i$. Its uniform measure is an ordinary Boolean cube measure. Subtract a median of $H$ on this orbit, writing $h$ for the result. For $g(v)=\sgn(v)|v|^{q/2}$ one has
+\[
+ \operatorname{Var} g(h)\ge \tfrac12\E |h|^q .
+\]
+Indeed use the sign of the expectation and Cauchy--Schwarz on the corresponding strict half, which has probability at most one half. By the cube Poincar\'e inequality, the variance is bounded by the sum of the mean squared edge differences of $g(h)$, as follows directly by the Walsh expansion.
+
+Split each edge difference at $g(H_{ij}(x)-\mathrm{median})=g(H_{ij'}(x')-\mathrm{median})$. At the first end the squared difference is at most
+\[
+ C_q\big(|h(x)|^{q-2}|\delta_{ij}(x)|^2+|\delta_{ij}(x)|^q\big)
+\]
+by the mean value estimate, with the analogous bound at the second end. Use the convention $a^0=1$ also at zero. Put $B_i(x)=\sum_j|\delta_{ij}(x)|^2$. By invariance of the orbit law under each flip, and then H\"older's inequality,
+\[
+ \E |h|^q\lesssim_q
+        (\E|h|^q)^{1-2/q}(\E B_i^{q/2})^{2/q}+\E B_i^{q/2}.
+\]
+If the left side exceeds $\E B_i^{q/2}$, divide by $(\E|h|^q)^{1-2/q}$. In either case $\E|h|^q\lesssim_q\E B_i^{q/2}$. Complementing the whole row preserves this orbit and its measure, so the same bound up to $2^q$ controls the $q$-moment of the complement difference. Average over orbits, sum in $i$, and use $\sum_i B_i^{q/2}\le(\sum_i B_i)^{q/2}$ and \eqref{bessel}. Integrating \eqref{Hbound} proves the lemma.
+\end{proof}
+
+\subsection*{Why this already gives the threshold}
+Each $X$ contains $\ell_p^d(\ell_r^k)$ isometrically by disjoint
+normalized indicators or coordinate vectors. Let $s,t>0$, and suppose
+$C=\omega_f(s)<\infty$. Take $k$ the least even integer at least
+$A_0 d^{r/p}$ with $A_0$ a sufficiently large fixed constant. Set
+$G(x)=f(tk^{-1/r}x)$. The input cluster diameter is
+$t d^{1/p}(2/k)^{1/r}\le s$ and
+$x^\theta,(x^{[i]})^\theta$ have input distance exactly $t$ after scaling.
+Each image is within $C$ of its cluster mean. The triangle inequality
+and Lemma~\ref{mean}, averaged over $x,i,\theta$, give
+\begin{equation}\label{quick}
+       \sigma_f(t)\le 2C+O_q\big(C(k^{q/2}/d)^{1/q}\big).
+\end{equation}
+For $q<2p/r$ the second term vanishes in the limit. This proves both
+nonembedding statements for real targets with $q\ge2$ without the
+refinement below. The scalar field and the smaller exponents will be
+treated in Section~\ref{finish}.
+
+\section{The coefficient one}
+
+The preceding proof paid for two separate paths to the local means.
+We compare the two lists directly. Given $\theta$, choose $\theta'_j$
+independently and uniformly in $[k]\setminus\{\theta_j\}$ for every
+$j$. The marginals of this pair are uniform. The exclusion of a match
+in \emph{each} row will give one exact distance. Independent symbols
+could give several different distances.
+
+\begin{thm}\label{comparison}
+Under the cluster diameter hypothesis above, as $k\to\infty$ through
+even integers with $k^{q/2}/d\to0$, one has
+\[
+  \frac1d\sum_i \E_{x,\theta,\theta'}
+   \n{G(x^\theta)-G((x^{[i]})^{\theta'})}_q^q
+      \le (1+o_q(1))C^q .
+\]
+The error is uniform over the maps and measure spaces.
+\end{thm}
+
+\subsection{Finite approximation of the distance kernel}
+For $\alpha\in\{-1,1\}$ and $\xi\in\mathbb R$ put
+\[
+   \phi_{\alpha,\xi}(a)=
+    \begin{cases}
+     |a|^{q/2} e^{\mathrm i\xi\log|a|} &\alpha a>0,\\
+     0 &\alpha a\le0 .
+    \end{cases}
+\]
+Put $Q(a,b)=|a-b|^q-|a|^q-|b|^q$. For each $R>1$ there is a finite
+linear combination $K_R$ of products
+$\phi_{\alpha,\xi}(a)\overline{\phi_{\beta,\xi}(b)}$ such that
+\begin{equation}\label{finite}
+ |Q(a,b)-K_R(a,b)|\lesssim_q R^{-1}(|a|^q+|b|^q)
+ \qquad(a,b\in\mathbb R).
+\end{equation}
+
+Indeed, put $M=\max(|a|,|b|)$ and $m=\min(|a|,|b|)$. The mean value
+estimate gives $|Q(a,b)|\lesssim_q m M^{q-1}$. On fixed signs with
+$m>0$, the normalized kernel $Q(a,b)/|ab|^{q/2}$ is a continuous
+function of $z=\log(|a|/|b|)$ by homogeneity. On $|z|\le\log R$
+its supremum norm is $O_q(R^{q/2-1})$. Extend it periodically by
+interpolating the endpoint values linearly across a gap of length one.
+Take a trigonometric polynomial within $1/R$ uniformly, for example
+by Fej\'er approximation. Its supremum norm is still $O_q(R^{q/2-1})$.
+Multiply by $|ab|^{q/2}$ and sum over signs. In the retained interval
+this gives \eqref{finite}. Outside, $m<M/R$ bounds both $Q$ and the
+approximant by $O_q(M^q/R)$. At zero the two kernels vanish.
+This procedure requires no bound on the number of terms as $R$ varies.
+
+\subsection{Changes in the conditional averages}
+Use the scalar notation from Lemma~\ref{mean}, in particular $A(x)$
+and the means $H_{ij}(x)$. Write
+$F(x,\theta)=G(x^\theta)-H(x)$, so $\n{F(x,\theta)}_q\le C$.
+The two arguments must be kept separate because the centering
+depends on $x$.
+Fix $\phi=\phi_{\alpha,\xi}$ as above, and put
+\[
+ P(x)=\E_\theta\phi(G(x^\theta)-H(x)),\qquad
+ P_{ij}^0(x)=\E_\theta[\phi(G(x^\theta)-H_{ij}(x))\mid\theta_i=j].
+\]
+The two conditional centered values $P_{ij}^0(x),P_{ij'}^0(x')$ coincide on each paired edge. First take the conditional mean with center still $H(x)$, denoting it by $P_{ij}(x)$. Bessel as in \eqref{bessel} gives $\sum_{i,j}|P(x)-P_{ij}(x)|^2\le k A(x)$. The elementary bound
+\[
+ |\phi(v)-\phi(w)|\lesssim_q (1+|\xi|)|v-w|(|v|+|w|)^{q/2-1}
+\]
+holds on each half-line by integration, and across zero by the triangle inequality. The conditional $q$-moment about $H(x)$ is bounded by $k A(x)$, and $|\delta_{ij}(x)|^q\le kA(x)$. Consequently
+\[
+ |P_{ij}(x)-P_{ij}^0(x)|^2
+     \lesssim_q (1+\xi^2)|\delta_{ij}(x)|^2(kA(x))^{1-2/q}.
+\]
+By \eqref{bessel}, the sum of these bounds is $O_q((1+\xi^2)k^{2-2/q}A(x))$. Split paired edges at the shared conditional value, apply the same cube Poincar\'e inequality to $P$ on each orbit, and use that the mean square of a complement difference is at most four times the variance. Since $2-2/q\le q/2$, this proves
+\begin{equation}\label{Pbound}
+       \sum_i \E_x |P(x)-P(x^{[i]})|^2
+                \lesssim_q (1+\xi^2) k^{q/2}\E_x A(x).
+\end{equation}
+
+\subsection{Comparison of cluster moments}
+\begin{proof}[Proof of Theorem~\ref{comparison}]
+Write $y=x^{[i]}$. Average below over uniform $x,i$ and integrate in
+$\Omega$. Compare the expected $q$-th power distance between
+$F(x,\theta),F(y,\theta')$ with the average of the two expected
+within-cluster distances to power $q$, using \emph{independent}
+symbols within each cluster. The latter average is at most $C^q$.
+The pure powers in $|a-b|^q$ cancel by equality of the marginals.
+By \eqref{finite}, replacing $Q$ by $K_R$ throughout costs at most
+$O_q(C^q/R)$ in the comparison.
+
+Consider one product $\phi(a)\overline{\psi(b)}$ in $K_R$. Replacing
+the exclusion pair by independent symbols costs at most $C^q/(k-1)$
+for this product. In fact the single-symbol conditional expectation
+operator is the identity on constants and $-1/(k-1)$ times the identity
+on the orthogonal complement. Its $d$-fold tensor product thus has
+norm at most $1/(k-1)$ on the mean-zero subspace. At each scalar
+coordinate, subtract the symbol means before applying this bound to
+the covariance. Cauchy--Schwarz bounds the error by
+$\sqrt{A(x)A(y)}/(k-1)$ before integration.
+
+For independent symbols the product expectation is
+$P_\phi(x)\overline{P_\psi(y)}$, with $P_\phi,P_\psi$ the means just
+estimated. Interchanging $x$ and $y$ preserves the law. Consequently
+its difference from the within-cluster average, after averaging and
+integration, is
+\[
+ -\tfrac12\E_{x,i}\int_\Omega
+      (P_\phi(x)-P_\phi(y))\,\overline{(P_\psi(x)-P_\psi(y))}.
+\]
+By \eqref{Pbound} and Cauchy--Schwarz this is
+$O_{q,\xi}(C^q k^{q/2}/d)$ in absolute value. No sign condition on
+the coefficients of the approximation is needed.
+
+Sum over the finitely many products for fixed $R$. The centered
+cross moment is at most
+\[
+       C^q\big(1+O_q(1/R)
+           +O_{q,R}\big((k-1)^{-1}+k^{q/2}/d\big)\big).
+\]
+Minkowski in the joint $L_q$ norm and Lemma~\ref{mean} restore the
+means at cost $O_q(C(k^{q/2}/d)^{1/q})$ in norm. First let $k,d$
+tend to infinity in the prescribed regime, then let $R\to\infty$.
+All the estimates include $C=0$.
+\end{proof}
+
+\section{Exact distances and the positive range}\label{finish}
+
+\begin{proof}[Proof of the obstruction in Theorem~\ref{main}]
+First let the target be real and $2\le q<2p/r$. If $C=\omega_f(s)$
+is infinite the conclusion holds. Otherwise use the same subspace
+and $k$ as for \eqref{quick}, with the new scaling
+\[
+       G(x)=f(\beta x),\qquad
+       \beta=t\big((k-2)^{p/r}+(d-1)2^{p/r}\big)^{-1/p}.
+\]
+The cluster diameter in the source is at most
+$\beta d^{1/p}2^{1/r}\le t(4/A_0)^{1/r}$. Fix $A_0$ large enough
+for this to be at most $s$. With the exclusion coupling, the two
+arrays differ on $k-2$ bits of row $i$ and two bits of each other row.
+Thus every cross pair has distance exactly $t$. Theorem~\ref{comparison}
+bounds $\sigma_f(t)^q$ by $(1+o_q(1))C^q$. Let $d\to\infty$.
+
+For complex outputs one can pass isometrically to real functions by
+taking real parts after multiplication by a uniform phase, divided by
+the $L_q$ norm of the real part of that phase. In each finite test
+we only use finitely many outputs. They are supported, up to null sets,
+on a common $\sigma$-finite subset, by taking the union of their
+positive superlevel sets with thresholds $1/n$. This justifies product
+integration even for the allowed arbitrary $\Omega$. The input arrays
+are real in either scalar field.
+
+We record the transformation also used for the positive range. For
+$1\le a<b<\infty$ the map on real scalars
+\begin{equation}\label{snowflake}
+      z\longmapsto c_{a,b}(e^{\mathrm i\xi z}-1)
+                   |\xi|^{-(1+a)/b}\quad\text{in } L_b(\mathbb R,d\xi)
+\end{equation}
+has distance $|z-w|^{a/b}$ after normalization. Indeed, substitution
+shows that the $b$-th power distance before normalization is $|z-w|^a$
+times the integral of $|e^{\mathrm i u}-1|^b|u|^{-1-a}$.
+The integral is positive and finite by $a>0$ at infinity and $b>a$
+at zero. Apply this pointwise and integrate to take $L_a$ distances
+to their power $a/b$ in $L_b$.
+
+If $1\le q<2$, use $a=q,b=2$ on the tested outputs, after the phase
+reduction when necessary. The preceding argument for exponent two
+bounds $\sigma_f(t)^{q/2}$ by $C^{q/2}$ since $2<2p/r$. Raising to
+$2/q$ proves \eqref{one}.
+\end{proof}
+
+\begin{proof}[Proof of the embedding in Theorem~\ref{main}]
+By \eqref{snowflake} for $r<2$, or directly for $r=2$, the distance
+of $E_r$ to its power $r/2$ has a realization in a separable real
+Hilbert space. For $r<2$ use the phase reduction first if necessary.
+Take the origin to zero. Put $v=2p/r$. The Hilbert space embeds
+linearly isometrically into real $L_v[0,1]$ by sending an orthonormal
+basis to independent standard Gaussians divided by their common
+$L_v$ norm. Apply this realization in the outer variable. All maps
+are continuous, so this applies to Bochner functions. The $v$-th
+power of the resulting distance equals $\n{x-y}^p$ since $rv/2=p$.
+This proves the assertion when $q=v$. For $q>v$ use \eqref{snowflake}
+again with $a=v,b=q$. Take real outputs by the phase reduction if
+desired. The products of unit intervals can be realized on $[0,1]$
+by interleaving binary digits off null sets. Split real lines into
+unit intervals and place the resulting countably many components on
+disjoint intervals, scaling their values to preserve the norm.
+\end{proof}
+
+\begin{proof}[Sharpness]
+Fix $t>0$. By separability partition $X$ into countably many sets
+of diameter $<t$ using, for instance, successive differences of balls
+of radius $t/3$. Map the nonempty pieces to distinct normalized
+indicators of disjoint subintervals of $[0,1]$. Every pair at
+distance $t$ has image distance $2^{1/q}$, and all image distances
+are at most this. For each $s>0$ subdivide such a pair's segment
+into steps of length at most $s$. Some step changes pieces, giving
+$\omega_f(s)=2^{1/q}=\sigma_f(t)$. This example concerns arbitrary
+maps. It does not assert optimality for every fixed measure space.
+\end{proof}
+
+\section*{Proof coverage and contributions}
+The proof above is analytic. The companion program checks selected
+finite instances of the array geometry, the transition spectrum, the
+conditional identities and a cubic comparison, including negative
+controls. These tests do not address convergence or prove the general
+inequality.
+
+Willy Nilsson directed this work. OpenAI ChatGPT and Codex
+provided substantial assistance with the research, writing, review
+and tests. This account makes no claim of historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{EG} A.~Eskenazis and M.~Gordin,
+Metric reverse Kwapie\'n--Sch\"utt inequalities,
+\href{https://arxiv.org/abs/2612.16899}{arXiv:2612.16899} (2026).
+\bibitem{Li} S.~Li, Uniqueness of snowflake exponents for embeddings
+between $L_p$ spaces,
+\href{https://hexagonmath.org/2612.04560v1}{Hexagon 2612.04560v1} (2026).
+\bibitem{NS} A.~Naor and G.~Schechtman,
+\href{https://doi.org/10.5802/aif.3032}{Pythagorean powers of hypercubes},
+\emph{Ann. Inst. Fourier} \textbf{66} (2016), 1093--1116.
+\href{https://arxiv.org/abs/1501.05213}{Preprint}.
+\bibitem{LP} ResearchReplay project manuscript,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/53dfba98d7fdeba4c9a2d1c314edf26930478472/open-problems/lp/lebesgue.pdf}{No coarse embedding from $L_p$ to $\ell_p$ for $p>2$} (2026).
+\bibitem{Earlier} ResearchReplay project manuscript,
+\href{https://github.com/WillyNilsson/ResearchReplay/blob/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/banach-geometry/source/mixed.tex}{A sharp embedding dichotomy for mixed norms and sequence targets} (2026).
+\end{thebibliography}
+\end{document}
